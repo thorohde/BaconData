@@ -7,7 +7,7 @@ from Ensembl, along with utilities for preparing and analyzing gene data.
 ## Installation
 
 Install R (version 4.1.0 or later) and the dependencies listed in `DESCRIPTION`,
-including the Bioconductor packages `biomaRt` and `sva`. From the parent
+including the Bioconductor package `sva`. From the parent
 directory of a local checkout, install the package with:
 
 ```sh
@@ -34,15 +34,14 @@ To build a gene database from local DepMap guide-map and gene files, use
 
 ## Ensembl paralog pairs
 
-Build a local cache from Ensembl release 116, then read the pairs from it:
+The package includes precomputed human paralog pairs from Ensembl release 116,
+filtered to a maximum reported sequence identity of at least 20%:
 
 ```r
-cache <- "cache/ensembl_paralogs"
-build_ensembl_paralog_cache(cache)
-paralogs <- get_ensembl_paralogs(cache, min_identity = 20)
-head(paralogs)
+data("ensembl_paralogs", package = "BaconData")
+head(ensembl_paralogs)
 ```
 
-Building the cache requires an internet connection to Ensembl. The cache is
-stored as RDS files in the chosen directory; existing files are reused.
-`package_management.qmd` contains the data-building steps used in this project.
+The internal `build_paralog_database()` function builds these pairs from local
+Ensembl homology and gene annotation files. `package_management.qmd` contains
+the data-building steps used in this project.

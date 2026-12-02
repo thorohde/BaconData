@@ -23,7 +23,7 @@
 #'
 #' @export sort_gene_pairs
 
-sort_gene_pairs <- function(g1, g2, sep = ";", pairs, pair_sep = ";", invert = F) {
+sort_gene_pairs <- function(g1, g2, sep = ";", pairs, pair_sep = ";", invert = FALSE) {
   stopifnot("invert needs to be logical." = is.logical(invert))
 
   if (!missing(pairs)) {

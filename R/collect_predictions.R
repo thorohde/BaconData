@@ -30,7 +30,7 @@ collect_predictions <- function(matrix,
                          ref.name = "reference",
                          .which = "positive",
                          pairs,
-                         verbose = F) {
+                         verbose = FALSE) {
 
   if (verbose) {
     message(stringr::str_c("Predicting", pairs, "pairs based on", .which, "scores...", sep = " "))
@@ -38,13 +38,13 @@ collect_predictions <- function(matrix,
     }
 
   if (.which == "positive") {
-    th <- sort(matrix[matrix > 0], decreasing = T)[pairs]
-    i <- which(matrix >= th); i_arr_ind <- which(matrix >= th, arr.ind = T)
+    th <- sort(matrix[matrix > 0], decreasing = TRUE)[pairs]
+    i <- which(matrix >= th); i_arr_ind <- which(matrix >= th, arr.ind = TRUE)
   }
 
   if (.which == "negative") {
-    th <- sort(matrix[matrix < 0], decreasing = T)[pairs]
-    i <- which(matrix <= th); i_arr_ind <- which(matrix <= th, arr.ind = T)
+    th <- sort(matrix[matrix < 0], decreasing = TRUE)[pairs]
+    i <- which(matrix <= th); i_arr_ind <- which(matrix <= th, arr.ind = TRUE)
   }
 
   x <- data.table(i_arr_ind, score = matrix[i])
@@ -52,8 +52,8 @@ collect_predictions <- function(matrix,
 
   x[, `:=`(rowname = rownames(matrix)[row], colname = colnames(matrix)[col])]
 
-  if (is.null(reference_matrix)) {x <- x[order(score, decreasing = c("positive" = T, "negative" = F)[[.which]])]}
-  if (!is.null(reference_matrix)) {x <- x[order(score, reference, decreasing = c("positive" = T, "negative" = F)[[.which]])]}
+  if (is.null(reference_matrix)) {x <- x[order(score, decreasing = c("positive" = TRUE, "negative" = FALSE)[[.which]])]}
+  if (!is.null(reference_matrix)) {x <- x[order(score, reference, decreasing = c("positive" = TRUE, "negative" = FALSE)[[.which]])]}
 
   x[, `:=`(rank = .I, sorted_pair = sort_gene_pairs(rowname, colname))]
   

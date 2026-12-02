@@ -5,12 +5,14 @@
 #' dimension contains genes absent from the database.
 #'
 #' @param matrix A matrix with gene symbols as row and column names.
-#' @param db A data table with `symbol`, `chr_arm`, and `position` columns.
+#' @param db A data table with `symbol`, `chr`, `arm`, and `position` columns.
+#'   A `chr_arm` column is added by reference.
 #'
 #' @return The subset of `matrix` ordered by locus on both dimensions.
 #' @export order_by_locus
 
 order_by_locus <- function(matrix, db) {
+  db[, chr_arm := paste0(chr, arm)]
   
   genes_in_database <- db[, get("symbol")]
   

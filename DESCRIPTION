@@ -10,12 +10,15 @@ Encoding: UTF-8
 Depends:
     R (>= 4.1.0)
 Imports:
-    biomaRt,
     data.table,
     dplyr,
     purrr,
     stringr,
     sva
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.2
 LazyData: true
+LazyDataCompression: xz

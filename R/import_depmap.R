@@ -17,7 +17,7 @@
 
 ## ---- import_depmap function ----
 
-import_depmap <- function(file, ID_col = 1, impute = F, verbose = T) {
+import_depmap <- function(file, ID_col = 1, impute = FALSE, verbose = TRUE) {
   
   .x <- as.list(data.table::fread(file))
   
@@ -25,7 +25,7 @@ import_depmap <- function(file, ID_col = 1, impute = F, verbose = T) {
   
   ID_col <- .x[ID_col]
   
-  value_cols <- .x[grep(" \\(", names(.x), value = T)]
+  value_cols <- .x[grep(" \\(", names(.x), value = TRUE)]
   dropped_cols <- setdiff(names(.x), c(names(ID_col), names(value_cols)))
   
   names(value_cols) <- stringr::str_split_i(names(value_cols), " \\(", 1)
@@ -45,7 +45,7 @@ import_depmap <- function(file, ID_col = 1, impute = F, verbose = T) {
         paste0(round(na_perc*100, 3), " percent of values are imputed."))
     }
     for (i in 1:ncol(.x)) {
-      .x[,i][is.na(.x[,i])] <- mean(.x[,i], na.rm = T)}
+      .x[,i][is.na(.x[,i])] <- mean(.x[,i], na.rm = TRUE)}
   }
   return(.x)
 }

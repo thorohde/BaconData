@@ -40,7 +40,7 @@ build_gene_database <- function(guide_map_file, gene_file) {
   )]
 
   gene_map <- gene_map[,
-    .(position = round(stats::median(position, na.rm = T), 0)),
+    .(position = round(stats::median(position, na.rm = TRUE), 0)),
     by = .(symbol, chr)
   ]
 
@@ -75,7 +75,7 @@ build_gene_database <- function(guide_map_file, gene_file) {
     gene_database[locus_group == "protein-coding gene"],
     gene_map[, .(symbol, chr, position)],
     by = "symbol",
-    all.x = T
+    all.x = TRUE
   )
 
   return(gene_database_coding)

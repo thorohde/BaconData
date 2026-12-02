@@ -8,10 +8,10 @@
 #'   `"chromosome"` and `"chromosome_arm"` are handled.
 #' @param axis Correct batches across `"cell_lines"` or `"genes"`.
 #' @param cell_line_covariates Data table containing cell-line identifiers and
-#'   the chosen batch column. The default refers to an object named `covariates`.
+#'   the chosen batch column. Required for cell-line correction.
 #' @param cell_line_column Name of the cell-line identifier column.
 #' @param gene_covariates Data table containing gene identifiers and the
-#'   chosen batch column. The default refers to an object named `gene_database`.
+#'   chosen batch column. Required for gene correction.
 #' @param gene_column Name of the gene identifier column.
 #'
 #' @return A batch-corrected matrix in the original orientation, or `NULL` for
@@ -21,9 +21,9 @@
 #' @export combat_correction
 
 combat_correction <- function(matrix, method, axis = c("cell_lines", "genes"),
-                              cell_line_covariates = covariates,
+                              cell_line_covariates,
                               cell_line_column = "cell_line",
-                              gene_covariates = gene_database,
+                              gene_covariates,
                               gene_column = "symbol") {
   axis <- match.arg(axis)
 

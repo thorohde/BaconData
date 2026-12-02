@@ -9,7 +9,7 @@
 #' @return A character vector of chromosome or chromosome-arm labels.
 #' @export get_chromosomes
 
-get_chromosomes <- \(myto = T, arms = F) {
+get_chromosomes <- \(myto = TRUE, arms = FALSE) {
   if (myto) {
     x <- c(1:22, "X", "Y", "MT")
   } else {

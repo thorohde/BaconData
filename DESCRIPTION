@@ -1,0 +1,21 @@
+Package: BaconData
+Title: Data Preparation for BaCoN
+Version: 0.0.0.9000
+Authors@R:
+    person("Thomas", "Rohde", email = "thomas.rohde@uni-bonn.de",
+           role = c("aut", "cre"), comment = c(ORCID = "0009-0004-5159-4635"))
+Description: Creates paralog pairs and proximity pairs for the BaCoN package.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends:
+    R (>= 4.1.0)
+Imports:
+    biomaRt,
+    data.table,
+    dplyr,
+    purrr,
+    stringr,
+    sva
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
+LazyData: true

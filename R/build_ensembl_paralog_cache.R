@@ -1,3 +1,14 @@
+#' Build an Ensembl paralog cache
+#'
+#' Download human protein-coding paralog attributes from Ensembl release 116
+#' into separate RDS files. Existing files are reused.
+#'
+#' @param path Directory in which to store the cache. It is created if needed.
+#' @param ensembl_infos Character vector of Ensembl attributes to retrieve.
+#'   Each is requested alongside the two Ensembl gene identifiers.
+#'
+#' @return No useful return value. Successful requests are saved as RDS files
+#'   in `path`; connection and request failures are reported by message.
 #' @export build_ensembl_paralog_cache
 
 build_ensembl_paralog_cache <- function(

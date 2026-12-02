@@ -1,3 +1,13 @@
+#' Order a matrix by gene locus
+#'
+#' Keep genes present in both matrix dimensions and the database, and order
+#' them by chromosome arm and position. A warning is issued when a matrix
+#' dimension contains genes absent from the database.
+#'
+#' @param matrix A matrix with gene symbols as row and column names.
+#' @param db A data table with `symbol`, `chr_arm`, and `position` columns.
+#'
+#' @return The subset of `matrix` ordered by locus on both dimensions.
 #' @export order_by_locus
 
 order_by_locus <- function(matrix, db) {

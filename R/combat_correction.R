@@ -1,3 +1,22 @@
+#' Correct matrix batches with ComBat
+#'
+#' Apply [sva::ComBat()] using cell-line or gene covariates as batch labels.
+#'
+#' @param matrix Numeric matrix with cell lines in rows and genes in columns.
+#'   The function requires no more rows than columns.
+#' @param method Column containing batch labels. For gene correction, only
+#'   `"chromosome"` and `"chromosome_arm"` are handled.
+#' @param axis Correct batches across `"cell_lines"` or `"genes"`.
+#' @param cell_line_covariates Data table containing cell-line identifiers and
+#'   the chosen batch column. The default refers to an object named `covariates`.
+#' @param cell_line_column Name of the cell-line identifier column.
+#' @param gene_covariates Data table containing gene identifiers and the
+#'   chosen batch column. The default refers to an object named `gene_database`.
+#' @param gene_column Name of the gene identifier column.
+#'
+#' @return A batch-corrected matrix in the original orientation, or `NULL` for
+#'   an unsupported gene correction method. Missing gene batch labels are
+#'   assigned `"Unknown"`.
 #' @importFrom stringr str_c
 #' @export combat_correction
 

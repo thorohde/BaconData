@@ -1,3 +1,24 @@
+#' Collect ranked predictions from a matrix
+#'
+#' Select matrix entries using a score threshold and return their gene pairs
+#' and ranks. The threshold is the `pairs`-th positive or negative score in
+#' decreasing order; entries tied at the threshold are included.
+#'
+#' @param matrix A named score matrix with genes on both dimensions.
+#' @param row.name,col.name Names for the output columns holding row and
+#'   column gene names.
+#' @param value.name Name for the output score column.
+#' @param reference_matrix Optional matrix aligned with `matrix`, used to
+#'   add reference values and break score ties.
+#' @param ref.name Name for the output reference column.
+#' @param .which Either `"positive"` or `"negative"`; selects scores at or
+#'   above the positive threshold or at or below the negative threshold.
+#' @param pairs Index of the threshold within the sorted scores of the chosen
+#'   sign, not necessarily the number of rows returned.
+#' @param verbose If `TRUE`, print progress messages.
+#'
+#' @return A data table containing matrix indices, gene names, scores, ranks,
+#'   sorted gene pairs, and reference values if supplied.
 #' @export collect_predictions
 
 ## ---- collect_predictions ----

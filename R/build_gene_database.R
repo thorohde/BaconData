@@ -1,3 +1,15 @@
+#' Build a coding-gene database
+#'
+#' Combine DepMap gene annotations with median guide alignment positions for
+#' protein-coding genes. Only guides marked as used by Chronos are included.
+#'
+#' @param guide_map_file Path to a DepMap guide-map file containing
+#'   `UsedByChronos`, `sgRNA`, `GenomeAlignment`, `Gene`, and `nAlignments`.
+#' @param gene_file Path to a gene annotation file containing `symbol`,
+#'   `ensembl_gene_id`, `name`, `locus_group`, `locus_type`, and `location`.
+#'
+#' @return A data table of protein-coding gene annotations with chromosome,
+#'   chromosome arm, and median guide position where available.
 #' @import data.table
 #' @export build_gene_database
 

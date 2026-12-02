@@ -10,6 +10,7 @@
 #' @param pair_sep Separator used when pairs is provided
 #' @param invert Inverts the sorting of gene pairs. If false, the output will be
 #'   "GeneA;GeneB". If true: "GeneB;GeneA"
+#' @return A character vector of sorted, concatenated gene pairs.
 #' @examples
 #' genes1 <- c("RB1", "NOTCH1", "TTN", "MSH2", "FANCD2")
 #' genes2 <- c("RNF43", "NEK1", "HLTF", "REV3L", "PAPD7")

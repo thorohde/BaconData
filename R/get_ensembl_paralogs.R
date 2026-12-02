@@ -1,3 +1,19 @@
+#' Read Ensembl paralog pairs
+#'
+#' Combine cached Ensembl attributes and return human paralog pairs.
+#'
+#' @param path Directory containing the cached RDS files created by
+#'   [build_ensembl_paralog_cache()].
+#' @param min_identity If not `NA`, retain pairs whose maximum reported
+#'   percent identity is greater than this value.
+#' @param include_ensembl_families Currently unused; family information is
+#'   not included in the output.
+#' @param only_pairs If `TRUE`, return only the sorted pair names. If `FALSE`,
+#'   return the pair data and associated Ensembl attributes.
+#'
+#' @return A character vector of semicolon-separated gene pairs when
+#'   `only_pairs` is `TRUE`; otherwise, a data table containing pairs,
+#'   identity, orthology type, subtype, and gene symbols.
 #' @import data.table
 #' @export get_ensembl_paralogs
 

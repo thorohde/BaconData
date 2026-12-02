@@ -1,4 +1,13 @@
-#' @export coords_of_pairs 
+#' Find matrix positions for gene pairs
+#'
+#' Find matrix entries matching either orientation of the supplied gene pairs.
+#'
+#' @param matrix A matrix with row and column names representing genes.
+#' @param pairs Character vector of gene pairs joined by `sep`.
+#' @param sep Separator between the two gene names in each pair.
+#'
+#' @return Integer linear indices into the matrix, in column-major order.
+#' @export coords_of_pairs
 
 coords_of_pairs <- function(matrix, pairs, sep = ";") {
   

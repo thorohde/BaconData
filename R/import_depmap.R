@@ -1,3 +1,18 @@
+#' Import a DepMap matrix
+#'
+#' Read a DepMap file and convert gene columns to a matrix. Columns whose names
+#' do not contain a space followed by an opening parenthesis are dropped,
+#' except for the identifier column.
+#'
+#' @param file Path to a file readable by [data.table::fread()].
+#' @param ID_col Name or numeric index of the column used as row names.
+#' @param impute If `TRUE`, replace missing values in each gene column with
+#'   that column's mean.
+#' @param verbose If `TRUE`, report dropped columns and the proportion of
+#'   missing values when imputing.
+#'
+#' @return A matrix with identifiers as row names and gene symbols as column
+#'   names, obtained by removing the parenthesized suffix from each gene column.
 #' @export import_depmap
 
 ## ---- import_depmap function ----

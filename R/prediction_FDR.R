@@ -1,3 +1,28 @@
+#' Estimate cumulative prediction false discovery rates
+#'
+#' Flag proximity pairs and coexpressed expression genes sharing an effect
+#' gene as false positives, except for entries marked to save. Cumulative
+#' rates follow the order of the input predictions.
+#'
+#' @param exp_gene_col,eff_gene_col Vectors of expression and effect gene
+#'   names for the ordered predictions.
+#' @param TP_col Optional logical vector marking true positives. If omitted,
+#'   entries not flagged as false positives are treated as true positives.
+#' @param save_col Logical vector marking entries exempt from false-positive
+#'   classification. Supply this argument for the calculation.
+#' @param proximity_col Logical vector marking proximity pairs. Supply this
+#'   argument for the calculation.
+#' @param coex_z_matrix Named matrix of coexpression z-scores, indexed by
+#'   expression gene names on both dimensions.
+#' @param coex_z_score Minimum coexpression z-score used to flag a pair.
+#' @param return_everything If `TRUE`, return the full table of flags and
+#'   cumulative rates; otherwise return only the FDR vector.
+#' @param verbose If `TRUE`, report when `TP_col` is omitted.
+#'
+#' @return A numeric vector of cumulative FDR values, or a data table when
+#'   `return_everything` is `TRUE`. FDR is cumulative false positives divided
+#'   by cumulative false plus true positives; FPR divides cumulative false
+#'   positives by the number of predictions.
 #'  @import data.table
 #'  @export prediction_FDR
 

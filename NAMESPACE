@@ -3,7 +3,6 @@
 export(build_gene_database)
 export(build_proximity_pairs)
 export(collect_predictions)
-export(combat_correction)
 export(coords_of_pairs)
 export(get_chromosomes)
 export(import_depmap)

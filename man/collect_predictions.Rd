@@ -7,11 +7,11 @@
 collect_predictions(
   matrix,
   row.name = "expression_gene",
-  col.name = "chronos_gene",
+  col.name = "fitness_gene",
   value.name = "score",
   reference_matrix = NULL,
   ref.name = "reference",
-  .which = "positive",
+  .which = c("positive", "negative"),
   pairs,
   verbose = FALSE
 )
@@ -25,7 +25,8 @@ column gene names.}
 \item{value.name}{Name for the output score column.}
 
 \item{reference_matrix}{Optional matrix aligned with \code{matrix}, used to
-add reference values and break score ties.}
+add reference values and break score ties. Dimensions and dimension names
+must match \code{matrix} exactly.}
 
 \item{ref.name}{Name for the output reference column.}
 
@@ -43,6 +44,6 @@ sorted gene pairs, and reference values if supplied.
 }
 \description{
 Select matrix entries using a score threshold and return their gene pairs
-and ranks. The threshold is the \code{pairs}-th positive or negative score in
-decreasing order; entries tied at the threshold are included.
+and ranks. The threshold is the \code{pairs}-th most positive or most negative
+score; entries tied at the threshold are included.
 }

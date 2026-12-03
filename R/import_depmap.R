@@ -10,6 +10,7 @@
 #'   that column's mean.
 #' @param verbose If `TRUE`, report dropped columns and the proportion of
 #'   missing values when imputing.
+#' @param default_only If `TRUE`, keep only default entries for each model.
 #'
 #' @return A matrix with identifiers as row names and gene symbols as column
 #'   names, obtained by removing the parenthesized suffix from each gene column.
@@ -17,9 +18,12 @@
 
 ## ---- import_depmap function ----
 
-import_depmap <- function(file, ID_col = 1, impute = FALSE, verbose = TRUE) {
+import_depmap <- function(file, ID_col = 1, impute = FALSE, verbose = TRUE,
+                          default_only = FALSE) {
   
-  .x <- as.list(data.table::fread(file))
+  .x <- data.table::fread(file)
+  if (default_only) .x <- .x[IsDefaultEntryForModel == "Yes"]
+  .x <- as.list(.x)
   
   if (is.numeric(ID_col)) {ID_col <- names(.x)[[ID_col]]}
   

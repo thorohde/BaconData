@@ -35,7 +35,10 @@ To build a gene database from local DepMap guide-map and gene files, use
 ## Ensembl paralog pairs
 
 The package includes precomputed human paralog pairs from Ensembl release 116,
-filtered to a maximum reported sequence identity of at least 20%:
+filtered to a maximum reported sequence identity of at least 20%, including
+pairs at exactly 20%. The table contains `gene1`, `gene2`, semicolon-separated
+`sorted_pair`, and `ident` in percent. For each pair, `ident` is the maximum
+of both directional identities across all matching records:
 
 ```r
 data("ensembl_paralogs", package = "BaconData")

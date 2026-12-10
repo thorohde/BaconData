@@ -9,8 +9,9 @@
 #' @param min_identity Minimum of the maximum reported sequence identities
 #'   for a pair, in percent. Pairs at the threshold are included.
 #'
-#' @return A character vector of unique, alphabetically sorted gene symbol
-#'   pairs separated by semicolons. Pairs without both gene names are omitted.
+#' @return A data table with `gene1`, `gene2`, `sorted_pair`, and `ident` in
+#'   percent. For each sorted pair, `ident` is the maximum directional identity
+#'   across all matching records. Pairs without both gene names are omitted.
 #' @keywords internal
 build_paralog_database <- \(
   homolog_file,
@@ -93,8 +94,11 @@ build_paralog_database <- \(
     !is.na(gene_name) &
       !is.na(homolog_name) &
       max_identity >= min_identity,
-    unique(sort_gene_pairs(gene_name, homolog_name))
+    .(ident = max(max_identity)),
+    by = .(sorted_pair = sort_gene_pairs(gene_name, homolog_name))
   ]
+  output[, c("gene1", "gene2") := tstrsplit(sorted_pair, ";", fixed = TRUE)]
+  setcolorder(output, c("gene1", "gene2", "sorted_pair", "ident"))
 
   return(output)
 }

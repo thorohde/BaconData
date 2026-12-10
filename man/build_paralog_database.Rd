@@ -16,8 +16,9 @@ optionally gzip-compressed.}
 for a pair, in percent. Pairs at the threshold are included.}
 }
 \value{
-A character vector of unique, alphabetically sorted gene symbol
-pairs separated by semicolons. Pairs without both gene names are omitted.
+A data table with \code{gene1}, \code{gene2}, \code{sorted_pair}, and \code{ident} in
+percent. For each sorted pair, \code{ident} is the maximum directional identity
+across all matching records. Pairs without both gene names are omitted.
 }
 \description{
 Combine Ensembl homology data and gene annotations to produce human

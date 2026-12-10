@@ -13,7 +13,8 @@ Imports:
     data.table,
     dplyr,
     purrr,
-    stringr
+    stringr,
+    UCSC.utils
 Suggests:
     testthat (>= 3.0.0)
 Config/testthat/edition: 3

@@ -4,7 +4,13 @@
 \alias{import_depmap}
 \title{Import a DepMap matrix}
 \usage{
-import_depmap(file, ID_col = 1, impute = FALSE, verbose = TRUE)
+import_depmap(
+  file,
+  ID_col = 1,
+  impute = FALSE,
+  verbose = TRUE,
+  default_only = FALSE
+)
 }
 \arguments{
 \item{file}{Path to a file readable by \code{\link[data.table:fread]{data.table::fread()}}.}
@@ -16,6 +22,8 @@ that column's mean.}
 
 \item{verbose}{If \code{TRUE}, report dropped columns and the proportion of
 missing values when imputing.}
+
+\item{default_only}{If \code{TRUE}, keep only default entries for each model.}
 }
 \value{
 A matrix with identifiers as row names and gene symbols as column

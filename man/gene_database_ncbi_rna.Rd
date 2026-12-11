@@ -16,7 +16,7 @@ symbols are labeled \code{X/Y} for gene features. When \code{arm} is missing,
 }
 \source{
 NCBI assembly GCF_000001405.40 (GRCh38.p14) feature table and
-\code{\link{ucsc_cytobands}}. The build script is \code{data-raw/gene_database_ncbi_rna.R}.
+\link{ucsc_cytobands}. The build script is \code{data-raw/gene_database_ncbi_rna.R}.
 }
 \usage{
 gene_database_ncbi_rna

@@ -15,7 +15,7 @@ are labeled \code{X/Y} and have no matching arm interval. When \code{arm} is mis
 }
 \source{
 NCBI assembly GCF_000001405.40 (GRCh38.p14) feature table and
-\code{\link{ucsc_cytobands}}. The build script is
+\link{ucsc_cytobands}. The build script is
 \code{data-raw/gene_database_ncbi_coding.R}.
 }
 \usage{
@@ -25,6 +25,6 @@ gene_database_ncbi_coding
 Protein-coding genes from the primary assembly of NCBI GRCh38.p14,
 prepared using the BaCoN manuscript's NCBI annotation workflow. This
 dataset is separate from the DepMap guide-position-based
-\code{\link{gene_database_coding}}.
+\link{gene_database_coding}.
 }
 \keyword{datasets}

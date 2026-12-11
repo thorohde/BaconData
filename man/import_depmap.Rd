@@ -9,7 +9,8 @@ import_depmap(
   ID_col = 1,
   impute = FALSE,
   verbose = TRUE,
-  default_only = FALSE
+  default_only = FALSE,
+  retain_unsuffixed = FALSE
 )
 }
 \arguments{
@@ -24,6 +25,8 @@ that column's mean.}
 missing values when imputing.}
 
 \item{default_only}{If \code{TRUE}, keep only default entries for each model.}
+
+\item{retain_unsuffixed}{If \code{TRUE}, also retain columns without a gene suffix.}
 }
 \value{
 A matrix with identifiers as row names and gene symbols as column
@@ -31,6 +34,6 @@ names, obtained by removing the parenthesized suffix from each gene column.
 }
 \description{
 Read a DepMap file and convert gene columns to a matrix. Columns whose names
-do not contain a space followed by an opening parenthesis are dropped,
-except for the identifier column.
+do not contain a space followed by an opening parenthesis are dropped by
+default, except for the identifier column.
 }

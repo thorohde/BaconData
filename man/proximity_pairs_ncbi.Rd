@@ -11,7 +11,7 @@ such as \code{chr1p}), and \code{distance} (absolute midpoint distance in bases)
 To restrict a gene universe, filter both \code{gene1} and \code{gene2}.
 }
 \source{
-\code{\link{gene_database_ncbi_coding}}; the build script is
+\link{gene_database_ncbi_coding}; the build script is
 \code{data-raw/proximity_pairs_ncbi.R}.
 }
 \usage{
@@ -19,7 +19,7 @@ proximity_pairs_ncbi
 }
 \description{
 Unique pairs of protein-coding genes on the same chromosome arm, built
-from \code{\link{gene_database_ncbi_coding}} using the BaCoN manuscript's NCBI midpoint
+from \link{gene_database_ncbi_coding} using the BaCoN manuscript's NCBI midpoint
 and chromosome-arm definitions. Genes without an assigned arm are omitted.
 No distance cutoff or gene-universe filter is applied.
 }

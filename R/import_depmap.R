@@ -1,8 +1,8 @@
 #' Import a DepMap matrix
 #'
 #' Read a DepMap file and convert gene columns to a matrix. Columns whose names
-#' do not contain a space followed by an opening parenthesis are dropped,
-#' except for the identifier column.
+#' do not contain a space followed by an opening parenthesis are dropped by
+#' default, except for the identifier column.
 #'
 #' @param file Path to a file readable by [data.table::fread()].
 #' @param ID_col Name or numeric index of the column used as row names.
@@ -11,6 +11,7 @@
 #' @param verbose If `TRUE`, report dropped columns and the proportion of
 #'   missing values when imputing.
 #' @param default_only If `TRUE`, keep only default entries for each model.
+#' @param retain_unsuffixed If `TRUE`, also retain columns without a gene suffix.
 #'
 #' @return A matrix with identifiers as row names and gene symbols as column
 #'   names, obtained by removing the parenthesized suffix from each gene column.
@@ -19,7 +20,7 @@
 ## ---- import_depmap function ----
 
 import_depmap <- function(file, ID_col = 1, impute = FALSE, verbose = TRUE,
-                          default_only = FALSE) {
+                          default_only = FALSE, retain_unsuffixed = FALSE) {
   
   .x <- data.table::fread(file)
   if (default_only) .x <- .x[IsDefaultEntryForModel == "Yes"]
@@ -29,7 +30,8 @@ import_depmap <- function(file, ID_col = 1, impute = FALSE, verbose = TRUE,
   
   ID_col <- .x[ID_col]
   
-  value_cols <- .x[grep(" \\(", names(.x), value = TRUE)]
+  value_cols <- if (retain_unsuffixed) .x[setdiff(names(.x), names(ID_col))] else
+    .x[grep(" \\(", names(.x), value = TRUE)]
   dropped_cols <- setdiff(names(.x), c(names(ID_col), names(value_cols)))
   
   names(value_cols) <- stringr::str_split_i(names(value_cols), " \\(", 1)
